@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:todo_app/models/task.dart';
 import 'package:todo_app/screens/task_detail_screen.dart';
+
+import '../controllers/task_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -10,27 +14,27 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  /// liste des taches
-  List<Task> tasks = [];
-
-  TextEditingController _titleController = TextEditingController();
+  final TaskController _taskController = Get.find<TaskController>();
+  final TextEditingController _titleController = TextEditingController();
 
   // ajouter une tache
   void _addTask() {
-    setState(() {
-      tasks.add(
-        Task(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          title: _titleController.text,
-        ),
-      );
-    });
+    if (_titleController.text.isEmpty) return;
+
+    final newTask = Task(
+      id: DateTime.now().toString(),
+      title: _titleController.text,
+    );
+
+    _taskController.addTask(newTask);
 
     _titleController.clear();
   }
 
   @override
   Widget build(BuildContext context) {
+    final tasks = _taskController.tasks;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -105,13 +109,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 // button pour ajouter.  la tache
                 ElevatedButton(
                   onPressed: _addTask,
-                  child: const Icon(Icons.add),
                   style: ElevatedButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: EdgeInsets.all(12),
                   ),
+                  child: const Icon(Icons.add),
                 ),
               ],
             ),
@@ -125,10 +129,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? Center(child: Text('Aucune tâche à afficher.'))
                 : ListView.builder(
                     padding: EdgeInsets.all(16),
-                    itemCount: tasks.length,
+                    itemCount: _taskController.totalTasks,
 
                     itemBuilder: (context, index) {
-                      final task = tasks[index];
+                      final task = _taskController.tasks[index];
 
                       return ListTile(
                         title: Text(task.title),
@@ -136,9 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         trailing: IconButton(
                           onPressed: () {
                             // Action pour marquer la tâche comme terminée
-                            setState(() {
-                              task.isCompleted = !task.isCompleted;
-                            });
+                            _taskController.toggleTaskCompletion(index);
                           },
                           icon: task.isCompleted
                               ? Icon(Icons.check_circle)
@@ -146,13 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           color: task.isCompleted ? Colors.green : Colors.grey,
                         ),
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  TaskDetailScreen(task: task),
-                            ),
-                          );
+                          Get.to(() => TaskDetailScreen(task: task));
                         },
                       );
                     },

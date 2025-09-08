@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:todo_app/models/task.dart';
 
+import '../controllers/task_controller.dart';
+import 'package:get/get.dart';
+
 class TaskDetailScreen extends StatefulWidget {
-  TaskDetailScreen({required this.task});
+  TaskDetailScreen({super.key, required this.task});
   Task task;
 
   @override
@@ -10,8 +13,11 @@ class TaskDetailScreen extends StatefulWidget {
 }
 
 class TaskDetailScreenState extends State<TaskDetailScreen> {
+
+  final TaskController _taskController = Get.find<TaskController>();
   @override
   Widget build(BuildContext ctx) {
+
     final task = widget.task;
 
     return Scaffold(
@@ -33,9 +39,8 @@ class TaskDetailScreenState extends State<TaskDetailScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          setState(() {
-            task.isCompleted = !task.isCompleted;
-          });
+          _taskController.toggleTaskCompletion(
+              _taskController.tasks.indexOf(task));
         },
         child: task.isCompleted
             ? Icon(Icons.check_circle, color: Colors.green)
