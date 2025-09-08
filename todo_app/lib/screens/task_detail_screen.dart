@@ -14,7 +14,7 @@ class TaskDetailScreen extends StatefulWidget {
 
 class TaskDetailScreenState extends State<TaskDetailScreen> {
 
-  final TaskController _taskController = Get.find<TaskController>();
+  final TaskController _taskController = Get.put(TaskController());
   @override
   Widget build(BuildContext ctx) {
 

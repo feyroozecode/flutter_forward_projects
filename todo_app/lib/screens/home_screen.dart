@@ -14,7 +14,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TaskController _taskController = Get.find<TaskController>();
+  final TaskController _taskController = Get.put(TaskController());
   final TextEditingController _titleController = TextEditingController();
 
   // ajouter une tache
@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-      body: Column(
+      body: Obx(() => Column(
         children: [
           Center(
             child: Text(
@@ -155,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
           ),
         ],
-      ),
+      ),)
 
       // floatingActionButton: FloatingActionButton(
       //   onPressed: () {
