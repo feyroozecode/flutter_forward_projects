@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:todo_app/models/task.dart';
 import 'package:todo_app/screens/task_detail_screen.dart';
 
