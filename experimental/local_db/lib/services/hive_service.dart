@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:local_db/models/note_adapter.dart';
 import 'package:path_provider/path_provider.dart';
 // use hive_ce package API via the import above
 

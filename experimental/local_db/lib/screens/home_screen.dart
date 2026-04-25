@@ -24,7 +24,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<void> _init() async {
     _repo = await NoteRepository.init();
-    setState(() {});
+    setState(() {}); // rafraichir l'UI
   }
 
   @override
@@ -49,9 +49,10 @@ class _MyHomePageState extends State<MyHomePage> {
         ],
       ),
       body: StreamBuilder<BoxEvent?>(
-        stream: _repo!.watch, // rebuild when the box publishes events
+        stream: _repo?.watch, // faire un rebuild à chaque changement
         builder: (context, s) {
           final box = Hive.box<Note>(HiveService.noteBox);
+
           final entries = box.keys
               .map((k) => MapEntry(k as int, box.get(k)!))
               .toList()
@@ -59,7 +60,8 @@ class _MyHomePageState extends State<MyHomePage> {
               .toList();
 
           return CustomScrollView(controller: _scrollController, slivers: [
-            SliverToBoxAdapter(child: _HeaderSection(count: entries.length, onAdd: () => _showAddEditSheet())),
+            SliverToBoxAdapter(
+                child: _HeaderSection(count: entries.length, onAdd: () => _showAddEditSheet())),
             if (entries.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -185,12 +187,14 @@ class _HeaderSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       color: Colors.white,
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Bonjour 👋', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text('$count notes', style: const TextStyle(color: Colors.grey)),
-        ]),
-        ElevatedButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('Ajouter'))
+        Column(
+            crossAxisAlignment: CrossAxisAlignment.start, 
+            children: [
+            const Text('Bonjour 👋', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text('$count notes', style: const TextStyle(color: Colors.grey)),
+            ]),
+            ElevatedButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('Ajouter'))
       ]),
     );
   }
